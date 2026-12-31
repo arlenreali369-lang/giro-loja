@@ -1,1 +1,161 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Giro Loja Shopee</title><style>*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#0b0b0f;color:#fff;padding-bottom:80px}header{position:sticky;top:0;z-index:9;background:linear-gradient(135deg,#b8001f,#ee4d2d);padding:20px 18px 0}.wrap,main{max-width:1150px;margin:auto}main{padding:20px}.top{display:flex;justify-content:space-between;align-items:center}.logo{font-size:32px;font-weight:950}.gir{background:#fff;color:#d90429;border:0;border-radius:999px;padding:12px 20px;font-weight:900}.search{display:flex;background:#fff;border-radius:14px;overflow:hidden;margin-top:18px}.search input{flex:1;border:0;padding:16px;font-size:16px;outline:0}.search span{padding:15px}.tabs{display:flex;gap:26px;overflow:auto}.tabs button{background:none;border:0;color:#fff;font-size:16px;padding:14px 2px}.tabs button.on{font-weight:900;border-bottom:4px solid #fff}.hero{position:relative;overflow:hidden;border-radius:28px;min-height:380px;display:flex;align-items:flex-end;background:url('https://images.unsplash.com/photo-1625708458528-802ec79b1ed8?auto=format&fit=crop&w=1400&q=85')center/cover}.hero:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#000d,#ee4d2d88 55%,transparent)}.hero div{position:relative;padding:36px}.tag{background:#ffd60a;color:#111;font-weight:950;border-radius:999px;padding:8px 14px}.hero h1{font-size:52px;margin:16px 0}.timer{background:#0008;padding:10px 14px;border-radius:12px;font-weight:900}.btn{border:0;border-radius:14px;padding:16px 24px;font-weight:950}.orange{background:linear-gradient(135deg,#ff8a00,#ee4d2d);color:#fff}.glass{background:#ffffff22;color:#fff;border:1px solid #fff8}.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.benefit{background:#17171e;border:1px solid #2b2b35;border-radius:18px;padding:20px;text-align:center}.benefit b{display:block;font-size:30px}.grid{display:grid;gap:18px}@media(min-width:760px){.grid{grid-template-columns:repeat(3,1fr)}}.card{background:#17171e;border:1px solid #2b2b35;border-radius:22px;overflow:hidden}.photo{position:relative;height:270px;display:block}.photo img{width:100%;height:100%;object-fit:cover;display:block}.off{position:absolute;top:14px;left:14px;background:#ffd60a;color:#111;font-weight:950;padding:8px 11px;border-radius:10px}.hot{position:absolute;bottom:14px;left:14px;background:#ee4d2d;color:#fff;padding:8px 11px;border-radius:999px;font-weight:900}.body{padding:20px}.cat{color:#ffb59d;font-weight:800}.stars{color:#ffd60a;font-weight:900}.price{color:#ff7a45;font-size:32px;font-weight:950}.buy{display:block;text-align:center;background:linear-gradient(135deg,#ff8a00,#ee4d2d);color:#fff;text-decoration:none;padding:16px;border-radius:14px;font-weight:950}.cats{display:flex;gap:10px;flex-wrap:wrap}.chip{background:#17171e;color:#fff;border:1px solid #3a3a46;border-radius:999px;padding:12px 18px}.chip.on{background:#ee4d2d}footer{text-align:center;color:#999;padding:34px}nav.bottom{position:fixed;bottom:0;left:0;right:0;background:#121218;border-top:1px solid #2b2b35;display:flex;justify-content:space-around;padding:11px;font-size:13px;text-align:center}dialog{border:0;border-radius:22px;max-width:460px;width:92%;padding:0;overflow:hidden;background:#17171e;color:#fff}.dimg{width:100%;height:320px;object-fit:cover;display:block}.dbody{padding:24px}.close{position:absolute;right:14px;top:14px;background:#000a;color:#fff;border:0;border-radius:50%;width:38px;height:38px;z-index:2}</style></head><body><header><div class="wrap"><div class="top"><div><div class="logo">🛍️ Giro Loja Shopee</div><div>Comércio • João Neiva</div></div><button class="gir" onclick="shareLoja()">Meu GIR +</button></div><div class="search"><input id="q" placeholder="Buscar achados..." oninput="render()"><span>🔍</span></div><nav class="tabs"><button class="on">Início</button><button onclick="go('produtos')">Achados</button><button onclick="go('categorias')">Categorias</button><button onclick="shareLoja()">Compartilhar</button></nav></div></header><main><section class="hero"><div><span class="tag">⚡ OFERTAS DO DIA</span><h1>Achados que vendem rápido 🔥</h1><p>Toque na foto do produto para abrir direto na Shopee. Nos 3 primeiros achados, o clique usa o link de afiliado.</p><span class="timer" id="timer"></span><p><button class="btn orange" onclick="go('produtos')">Ver ofertas agora</button> <button class="btn glass" onclick="shareLoja()">↗ Compartilhar loja</button></p></div></section><section class="benefits"><div class="benefit"><b>🔥</b>Ofertas do dia</div><div class="benefit"><b>🔒</b>Compra segura na Shopee</div><div class="benefit"><b>⭐</b>Produtos bem avaliados</div></section><h2>Achados em destaque</h2><section class="grid" id="produtos"></section><p id="empty"></p><h2 id="categorias">Categorias</h2><div class="cats" id="cats"></div></main><footer>Giro Loja Shopee • Comércio • João Neiva<br>Imagens clicáveis: garrafa, capa e kit abrem pelo link de afiliado.</footer><nav class="bottom"><span>🏠<br>Início</span><span>🔥<br>Achados</span><span>🗂️<br>Categorias</span><span>↗<br>Compartilhar</span></nav><dialog id="detail"></dialog><script>const U=id=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1000&q=85`,S=q=>`https://shopee.com.br/search?keyword=${encodeURIComponent(q)}`;const P=[{n:'Garrafa Inox Térmica com Capinha Protetora de Silicone Antiderrapante',c:'Esporte',p:'R$ 31,99',off:'-36%',s:'4,8',img:U('1625708458528-802ec79b1ed8'),u:'https://s.shopee.com.br/5VXwpXD6qf'},{n:'Capa de Chuva Motociclista Pioneira Impermeável com Refletivo',c:'Moto',p:'R$ 90,00',off:'-23%',s:'4,9',img:'https://images.pexels.com/photos/9999921/pexels-photo-9999921.jpeg?auto=compress&cs=tinysrgb&w=1000',u:'https://s.shopee.com.br/907ozzLrSS'},{n:'Kit Volta às Aulas',c:'Kits',p:'R$ 84,49',off:'OFERTA',img:U('1503676260728-1c00da094a0b'),u:'https://s.shopee.com.br/1W1o4EIjps'},{n:'Fone de Ouvido Bluetooth',c:'Celular',p:'Ver oferta',off:'TOP',img:U('1505740420928-5e560c06d30e'),u:S('fone bluetooth')},{n:'Smartwatch',c:'Celular',p:'Ver oferta',off:'TOP',img:U('1546868871-7041f2a55e12'),u:S('smartwatch')},{n:'Air Fryer',c:'Cozinha',p:'Ver oferta',off:'TOP',img:U('1626074353765-517a681e40be'),u:S('air fryer')},{n:'Luminária LED',c:'Casa',p:'Ver oferta',off:'TOP',img:U('1507473885765-e6ed057f782c'),u:S('luminaria led')},{n:'Organizador para Casa',c:'Casa',p:'Ver oferta',off:'TOP',img:U('1595428774223-ef52624120d2'),u:S('organizador casa')},{n:'Mochila',c:'Esporte',p:'Ver oferta',off:'TOP',img:U('1553062407-98eeb64c6a62'),u:S('mochila')},{n:'Skincare',c:'Beleza',p:'Ver oferta',off:'TOP',img:U('1556228720-195a672e8a03'),u:S('skincare')},{n:'Tênis',c:'Esporte',p:'Ver oferta',off:'TOP',img:U('1542291026-7eec264c27ff'),u:S('tenis')},{n:'Kit Cozinha',c:'Cozinha',p:'Ver oferta',off:'TOP',img:U('1556911220-bff31c812dba'),u:S('kit cozinha')}];let cat='Todos';const cats=['Todos','Esporte','Moto','Kits','Celular','Casa','Beleza','Cozinha'];function go(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}function render(){document.getElementById('cats').innerHTML=cats.map(c=>`<button class="chip ${c==cat?'on':''}" onclick="cat='${c}';render()">${c}</button>`).join('');const q=document.getElementById('q').value.toLowerCase(),list=P.map((p,i)=>({...p,i})).filter(p=>(cat=='Todos'||p.c==cat)&&p.n.toLowerCase().includes(q));document.getElementById('produtos').innerHTML=list.map(p=>`<article class="card"><a class="photo" href="${p.u}" target="_blank" rel="noopener sponsored" aria-label="Comprar ${p.n} na Shopee"><img src="${p.img}" alt="${p.n}" loading="lazy"><span class="off">${p.off}</span><span class="hot">👆 Toque para comprar</span></a><div class="body" onclick="detail(${p.i})"><span class="cat">${p.c}</span><h3>${p.n}</h3>${p.s?`<div class="stars">★★★★★ ${p.s}</div>`:''}<p class="price">${p.p}</p><a class="buy" href="${p.u}" target="_blank" rel="noopener sponsored" onclick="event.stopPropagation()">🛒 Comprar na Shopee</a></div></article>`).join('');document.getElementById('empty').textContent=list.length?'':'Nenhum achado encontrado.'}function detail(i){const p=P[i],d=document.getElementById('detail');d.innerHTML=`<button class="close" onclick="this.parentElement.close()">✕</button><a href="${p.u}" target="_blank" rel="noopener sponsored"><img class="dimg" src="${p.img}" alt="${p.n}"></a><div class="dbody"><span class="cat">${p.c}</span><h2>${p.n}</h2><p class="price">${p.p}</p><a class="buy" href="${p.u}" target="_blank" rel="noopener sponsored">🛒 Comprar na Shopee</a><p><button class="btn glass" style="width:100%" onclick="shareLoja('${p.n}')">↗ Compartilhar produto</button></p></div>`;d.showModal()}async function shareLoja(n){const data={title:'Giro Loja Shopee',text:n?('Confira: '+n):'Confira a Giro Loja Shopee — João Neiva',url:location.href};try{if(navigator.share)await navigator.share(data);else{await navigator.clipboard.writeText(location.href);alert('Link copiado!')}}catch(e){}}function tick(){const now=new Date(),end=new Date(now);end.setHours(23,59,59,999);let s=Math.max(0,Math.floor((end-now)/1000));timer.textContent=`⏰ Termina em ${String(Math.floor(s/3600)).padStart(2,'0')}:${String(Math.floor(s%3600/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`}setInterval(tick,1000);tick();render();</script></body></html>
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Giro — Notícias do Norte do ES e Achados</title>
+<meta name="description" content="Giro de Notícias: João Neiva, Aracruz, Ibiraçu e norte do Espírito Santo, com achados e comércio local.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#0b0b0f;color:#fff;padding-bottom:86px}
+a{color:inherit}header{position:sticky;top:0;z-index:20;background:linear-gradient(135deg,#8f001b,#ee4d2d);box-shadow:0 8px 28px #0008}
+.wrap,main{max-width:1180px;margin:auto}header .wrap{padding:18px 18px 0}.top{display:flex;justify-content:space-between;gap:16px;align-items:center}
+.logo{font-size:34px;font-weight:950;letter-spacing:-1px}.logo span{color:#ffd60a}.sub{opacity:.92}.gir{background:#fff;color:#c40025;border:0;border-radius:999px;padding:12px 18px;font-weight:950;cursor:pointer}
+.search{display:flex;background:#fff;border-radius:14px;overflow:hidden;margin-top:16px}.search input{flex:1;border:0;padding:15px;font-size:16px;outline:0}.search span{padding:14px}
+.tabs{display:flex;gap:24px;overflow:auto;scrollbar-width:none}.tabs button{background:none;border:0;color:#fff;font-size:16px;padding:14px 2px;cursor:pointer;white-space:nowrap}.tabs button.on{font-weight:950;border-bottom:4px solid #ffd60a}
+main{padding:20px}.hero{position:relative;overflow:hidden;border-radius:28px;min-height:360px;display:flex;align-items:flex-end;background:linear-gradient(120deg,#16060a,#7a0018 52%,#ee4d2d)}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 82% 20%,#ffd60a55,transparent 28%),radial-gradient(circle at 15% 90%,#00c2ff33,transparent 30%)}
+.hero>div{position:relative;padding:36px;max-width:850px}.tag{display:inline-block;background:#ffd60a;color:#111;font-weight:950;border-radius:999px;padding:8px 13px}.hero h1{font-size:clamp(38px,7vw,64px);line-height:.98;margin:16px 0}.hero p{font-size:19px;line-height:1.45}
+.btn{border:0;border-radius:14px;padding:15px 22px;font-weight:950;cursor:pointer;text-decoration:none;display:inline-block}.orange{background:linear-gradient(135deg,#ff8a00,#ee4d2d);color:#fff}.glass{background:#ffffff22;color:#fff;border:1px solid #fff8}.dark{background:#22222c;color:#fff;border:1px solid #3a3a46}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.stat{background:#17171e;border:1px solid #2b2b35;border-radius:18px;padding:18px;text-align:center}.stat b{display:block;font-size:28px;color:#ffd60a}
+.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:34px 0 14px}.sectionhead h2{font-size:32px;margin:0}.muted{color:#b9b9c4;line-height:1.5}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.chip{background:#17171e;color:#fff;border:1px solid #3a3a46;border-radius:999px;padding:11px 16px;cursor:pointer}.chip.on{background:#ee4d2d;border-color:#ee4d2d;font-weight:900}
+.grid{display:grid;gap:18px}@media(min-width:760px){.grid{grid-template-columns:repeat(3,1fr)}.newsgrid{grid-template-columns:repeat(2,1fr)}}
+.card{background:#17171e;border:1px solid #2b2b35;border-radius:22px;overflow:hidden}.photo{position:relative;height:250px;display:block;background:linear-gradient(135deg,#2b2b35,#111)}.photo img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.badge{position:absolute;top:14px;left:14px;background:#ffd60a;color:#111;font-weight:950;padding:8px 11px;border-radius:10px}.hot{position:absolute;bottom:14px;left:14px;background:#ee4d2d;color:#fff;padding:8px 11px;border-radius:999px;font-weight:900}
+.body{padding:20px}.meta{color:#ffb59d;font-weight:900;text-transform:uppercase;font-size:13px}.card h3{font-size:23px;line-height:1.2;margin:10px 0}.card p{color:#d7d7df;line-height:1.55}.price{color:#ff7a45;font-size:30px;font-weight:950}
+.buy{display:block;text-align:center;background:linear-gradient(135deg,#ff8a00,#ee4d2d);color:#fff;text-decoration:none;padding:15px;border-radius:14px;font-weight:950}.read{display:inline-block;margin-top:8px;color:#ffd60a;font-weight:950;text-decoration:none}
+.panel{background:#14141b;border:1px solid #2d2d38;border-radius:24px;padding:24px;margin:20px 0}.formgrid{display:grid;gap:14px}@media(min-width:760px){.formgrid{grid-template-columns:1fr 1fr}.full{grid-column:1/-1}}
+label{font-weight:900;display:block}input,select,textarea{width:100%;margin-top:7px;background:#0f0f15;color:#fff;border:1px solid #3a3a46;border-radius:13px;padding:14px;font:inherit}textarea{min-height:130px;resize:vertical}
+.notice{background:#241b08;border:1px solid #6b5312;color:#ffe9a8;border-radius:16px;padding:16px;line-height:1.5}.ok{background:#0d2417;border-color:#1f6b3d;color:#bff0cf}
+footer{text-align:center;color:#999;padding:38px;line-height:1.6}nav.bottom{position:fixed;bottom:0;left:0;right:0;z-index:30;background:#121218f2;border-top:1px solid #2b2b35;display:flex;justify-content:space-around;padding:10px 4px;font-size:13px;text-align:center}nav.bottom button{background:none;border:0;color:#fff;cursor:pointer;font:inherit}
+.hidden{display:none!important}.loading{padding:26px;text-align:center;color:#cfcfda}.source{font-size:14px;color:#aaa}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+@media(max-width:620px){.stats{grid-template-columns:1fr}.hero>div{padding:26px}.logo{font-size:29px}.gir{padding:10px 13px}}
+</style></head><body>
+<header><div class="wrap"><div class="top"><div><div class="logo">GIRO <span>DE NOTÍCIAS</span></div><div class="sub">Norte do ES • João Neiva • Aracruz • Ibiraçu</div></div><button class="gir" onclick="shareGiro()">Meu GIR +</button></div>
+<div class="search"><input id="q" placeholder="Buscar notícia, cidade ou achado..." oninput="renderAll()"><span>🔍</span></div>
+<nav class="tabs"><button class="on" data-tab="inicio" onclick="showTab('inicio')">Início</button><button data-tab="noticias" onclick="showTab('noticias')">Notícias</button><button data-tab="achados" onclick="showTab('achados')">Achados</button><button data-tab="publicar" onclick="showTab('publicar')">Publicar</button><button onclick="shareGiro()">Compartilhar</button></nav></div></header>
+
+<main>
+<section id="tab-inicio">
+<div class="hero"><div><span class="tag">🚨 GIRO DE NOTÍCIAS</span><h1>O norte do ES em um só giro.</h1><p>Notícia da região, fiscalização, serviço e achados para economizar — sem sair do Giro.</p><p><button class="btn orange" onclick="showTab('noticias')">Ver notícias agora</button> <button class="btn glass" onclick="showTab('achados')">Ver achados</button></p></div></div>
+<div class="stats"><div class="stat"><b>3 cidades</b>João Neiva, Aracruz e Ibiraçu</div><div class="stat"><b>Radar norte</b>Gerador de pautas da região</div><div class="stat"><b>Ofertas</b>Achados identificados</div></div>
+<div class="sectionhead"><div><h2>Últimas do Giro</h2><div class="muted">Publicações nossas e radar de notícias do norte capixaba.</div></div><button class="btn dark" onclick="loadNews(true)">Atualizar</button></div>
+<div id="homeNews" class="grid newsgrid"><div class="loading">Carregando notícias...</div></div>
+<div class="sectionhead"><div><h2>Achados em destaque</h2><div class="muted">Publicidade identificada. Toque na foto para abrir a oferta.</div></div><button class="btn dark" onclick="showTab('achados')">Todos</button></div>
+<div id="homeProducts" class="grid"></div>
+</section>
+
+<section id="tab-noticias" class="hidden">
+<div class="sectionhead"><div><h2>Giro de Notícias</h2><div class="muted">Escolha a cidade. O radar traz manchetes para apuração; as publicações nossas vêm do Pulso Regional e deste espaço.</div></div><button class="btn orange" onclick="generateRadar()">Gerar radar do norte</button></div>
+<div class="chips" id="cityChips"></div>
+<div class="notice">Radar automático não é matéria pronta: confira fonte, data, foto e posição do falante antes de publicar como fato.</div>
+<h3>Nossas publicações</h3><div id="ourNews" class="grid newsgrid"><div class="loading">Carregando publicações...</div></div>
+<h3 style="margin-top:34px">Radar do norte do ES</h3><div id="radarNews" class="grid newsgrid"><div class="loading">Toque em “Gerar radar do norte”.</div></div>
+</section>
+
+<section id="tab-achados" class="hidden">
+<div class="sectionhead"><div><h2>Achados do Giro</h2><div class="muted">Ofertas com publicidade identificada. Preço e disponibilidade podem mudar na loja.</div></div></div>
+<div class="chips" id="catChips"></div><div id="products" class="grid"></div><p id="emptyProducts" class="muted"></p>
+</section>
+
+<section id="tab-publicar" class="hidden">
+<div class="sectionhead"><div><h2>Espaço de publicação</h2><div class="muted">Monte a matéria como fazemos no Pulso: fato, cidade, categoria, capa, fonte e crédito.</div></div><a class="btn dark" href="https://pulso-regional.vercel.app/admin" target="_blank" rel="noopener">Abrir Pulso</a></div>
+<div class="panel"><div class="formgrid">
+<label>Cidade<select id="fCity"><option>João Neiva</option><option>Aracruz</option><option>Ibiraçu</option><option>Norte do ES</option><option>Regional</option></select></label>
+<label>Categoria<select id="fCat"><option>Política</option><option>Saúde</option><option>Segurança</option><option>Serviço</option><option>Economia</option><option>Meio Ambiente</option><option>Cultura</option><option>Esporte</option></select></label>
+<label class="full">Manchete<input id="fTitle" placeholder="Escreva a chamada principal"></label>
+<label class="full">Resumo<input id="fSummary" placeholder="Resumo direto para o card"></label>
+<label class="full">Texto da matéria<textarea id="fBody" placeholder="Conte o fato, quem disse o quê, o que foi confirmado e o que ainda falta apurar."></textarea></label>
+<label>URL da capa/print<input id="fImage" placeholder="https://..."></label>
+<label>Crédito da imagem<input id="fCredit" placeholder="Foto/print: ..."></label>
+<label>Fonte<input id="fSource" placeholder="Documento, órgão, perfil ou apuração"></label>
+<label>Link da fonte<input id="fSourceUrl" placeholder="https://..."></label>
+</div>
+<div class="actions"><button class="btn orange" onclick="generateDraft()">Gerar matéria</button><button class="btn glass" onclick="publishLocal()">Publicar no Giro</button><button class="btn dark" onclick="copyPackage()">Copiar pacote</button></div>
+<p class="muted">Publicar aqui salva a matéria neste navegador e mostra no Giro. Para entrar para todos os leitores, copie o pacote e publique também no Pulso; na próxima atualização do site ela entra na vitrine pública.</p>
+<div id="draftBox"></div></div>
+<div class="panel"><h3>Gerador de pautas do norte</h3><p class="muted">Busca manchetes recentes de João Neiva, Aracruz, Ibiraçu, Fundão, Linhares, São Mateus e região. Use como pista de apuração, nunca como fato sem conferir.</p><button class="btn orange" onclick="generateRadar();showTab('noticias')">Gerar pautas agora</button></div>
+</section>
+</main>
+<footer><b>Giro de Notícias</b> • Norte do Espírito Santo<br>Notícias, fiscalização, serviço, comércio local e achados identificados.</footer>
+<nav class="bottom"><button onclick="showTab('inicio')">🏠<br>Início</button><button onclick="showTab('noticias')">📰<br>Notícias</button><button onclick="showTab('achados')">🔥<br>Achados</button><button onclick="showTab('publicar')">✍️<br>Publicar</button><button onclick="shareGiro()">↗<br>Compartilhar</button></nav>
+
+<script>
+const $=id=>document.getElementById(id), esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const U=id=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1000&q=85`, S=q=>`https://shopee.com.br/search?keyword=${encodeURIComponent(q)}`;
+const products=[
+{n:'Garrafa Inox Térmica com Capinha Protetora de Silicone Antiderrapante',c:'Esporte',p:'R$ 31,99',off:'OFERTA',s:'4,8',img:U('1625708458528-802ec79b1ed8'),u:'https://s.shopee.com.br/5VXwpXD6qf',aff:true},
+{n:'Capa de Chuva Motociclista Impermeável com Refletivo',c:'Moto',p:'R$ 90,00',off:'OFERTA',s:'4,9',img:'https://images.pexels.com/photos/9999921/pexels-photo-9999921.jpeg?auto=compress&cs=tinysrgb&w=1000',u:'https://s.shopee.com.br/907ozzLrSS',aff:true},
+{n:'Kit Volta às Aulas',c:'Kits',p:'R$ 84,49',off:'OFERTA',img:U('1503676260728-1c00da094a0b'),u:'https://s.shopee.com.br/1W1o4EIjps',aff:true},
+{n:'Fone de Ouvido Bluetooth',c:'Celular',p:'Ver oferta',off:'TOP',img:U('1505740420928-5e560c06d30e'),u:S('fone bluetooth')},
+{n:'Smartwatch',c:'Celular',p:'Ver oferta',off:'TOP',img:U('1546868871-7041f2a55e12'),u:S('smartwatch')},
+{n:'Air Fryer',c:'Cozinha',p:'Ver oferta',off:'TOP',img:U('1626074353765-517a681e40be'),u:S('air fryer')},
+{n:'Luminária LED',c:'Casa',p:'Ver oferta',off:'TOP',img:U('1507473885765-e6ed057f782c'),u:S('luminaria led')},
+{n:'Organizador para Casa',c:'Casa',p:'Ver oferta',off:'TOP',img:U('1595428774223-ef52624120d2'),u:S('organizador casa')},
+{n:'Mochila',c:'Esporte',p:'Ver oferta',off:'TOP',img:U('1553062407-98eeb64c6a62'),u:S('mochila')},
+{n:'Skincare',c:'Beleza',p:'Ver oferta',off:'TOP',img:U('1556228720-195a672e8a03'),u:S('skincare')},
+{n:'Tênis',c:'Esporte',p:'Ver oferta',off:'TOP',img:U('1542291026-7eec264c27ff'),u:S('tenis')},
+{n:'Kit Cozinha',c:'Cozinha',p:'Ver oferta',off:'TOP',img:U('1556911220-bff31c812dba'),u:S('kit cozinha')}];
+const seedNews=[
+{city:'João Neiva',cat:'Política',title:'“Não tenho rabo preso” — Waldemar: “não sou empregado do prefeito”',summary:'Vereador defende independência da Câmara, critica voto sem explicação no IPTU e questiona critério do abono.',url:'https://pulso-regional.vercel.app/materia/mv6x7y5s-2g2g',source:'Pulso Regional'},
+{city:'João Neiva',cat:'Política',title:'O dono do SAAE não tem piedade',summary:'Relato de exoneração após trabalho no Natal reacende cobrança por água, investimento e respeito ao servidor.',url:'https://pulso-regional.vercel.app/materia/joao-neiva-o-dono-do-saae-nao-tem-piedade-mv5h5w',source:'Pulso Regional'},
+{city:'Aracruz',cat:'Segurança',title:'“Aracruz virou uma fábrica de multas?”, questiona Sperandio',summary:'Deputado eleito cobra fiscalização com preparo, mediação e transparência nas autuações.',url:'https://pulso-regional.vercel.app/pauta/968122ab-873f-47de-9d7b-bca309de8091',source:'Pulso Regional'},
+{city:'Ibiraçu',cat:'Política',title:'Câmara de Ibiraçu devolve R$ 200 mil à Prefeitura após economia em 2026',summary:'Anúncio de devolução antecipada cobra transparência sobre onde o recurso será investido.',url:'https://pulso-regional.vercel.app/pauta/e3a5ca98-463f-480d-9b08-c9cde51261d0',source:'Pulso Regional'}];
+let city='Todas', cat='Todos', ourNews=[...seedNews], radarNews=[];
+const cities=['Todas','João Neiva','Aracruz','Ibiraçu','Norte do ES','Regional'];
+const cats=['Todos','Esporte','Moto','Kits','Celular','Casa','Beleza','Cozinha'];
+function showTab(name){['inicio','noticias','achados','publicar'].forEach(t=>$('tab-'+t).classList.toggle('hidden',t!==name));document.querySelectorAll('.tabs button[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===name));window.scrollTo({top:0,behavior:'smooth'});if(name==='noticias'&&!radarNews.length)generateRadar()}
+function productCard(p){return `<article class="card"><a class="photo" href="${p.u}" target="_blank" rel="noopener sponsored"><img src="${p.img}" alt="${esc(p.n)}" loading="lazy"><span class="badge">${p.off}</span><span class="hot">👆 Toque para comprar</span></a><div class="body"><div class="meta">Publicidade · Shopee${p.aff?' (afiliado)':''} · ${p.c}</div><h3>${esc(p.n)}</h3>${p.s?`<p>★★★★★ ${p.s}</p>`:''}<p class="price">${p.p}</p><a class="buy" href="${p.u}" target="_blank" rel="noopener sponsored">🛒 Ver na Shopee</a></div></article>`}
+function newsCard(n){const img=n.image?`<a class="photo" href="${esc(n.url||'#')}" target="_blank" rel="noopener"><img src="${esc(n.image)}" alt="" loading="lazy"><span class="badge">${esc(n.city||'Norte do ES')}</span></a>`:'';return `<article class="card">${img}<div class="body"><div class="meta">${esc(n.city||'Norte do ES')} · ${esc(n.cat||'Notícia')}</div><h3>${esc(n.title)}</h3><p>${esc(n.summary||'')}</p><div class="source">Fonte: ${esc(n.source||'Giro de Notícias')}${n.date?' · '+esc(n.date):''}</div>${n.url?`<a class="read" href="${esc(n.url)}" target="_blank" rel="noopener">Ler matéria completa →</a>`:''}</div></article>`}
+function matches(x){const q=$('q').value.trim().toLowerCase();return !q||JSON.stringify(x).toLowerCase().includes(q)}
+function renderAll(){
+ $('cityChips').innerHTML=cities.map(c=>`<button class="chip ${c===city?'on':''}" onclick="city='${c}';renderAll()">${c}</button>`).join('');
+ $('catChips').innerHTML=cats.map(c=>`<button class="chip ${c===cat?'on':''}" onclick="cat='${c}';renderAll()">${c}</button>`).join('');
+ const local=JSON.parse(localStorage.getItem('giroNews')||'[]');const allOur=[...local,...ourNews].filter(n=>(city==='Todas'||n.city===city||city==='Norte do ES')&&matches(n));
+ const radar=radarNews.filter(n=>(city==='Todas'||n.city===city||city==='Norte do ES')&&matches(n));
+ $('ourNews').innerHTML=allOur.length?allOur.map(newsCard).join(''):'<div class="loading">Nenhuma publicação nesta cidade ainda.</div>';
+ $('radarNews').innerHTML=radar.length?radar.map(newsCard).join(''):'<div class="loading">Nenhuma manchete no radar para este filtro.</div>';
+ $('homeNews').innerHTML=[...allOur.slice(0,3),...radar.slice(0,1)].map(newsCard).join('')||'<div class="loading">Carregando notícias...</div>';
+ const list=products.filter(p=>(cat==='Todos'||p.c===cat)&&matches(p));
+ $('products').innerHTML=list.map(productCard).join('');$('emptyProducts').textContent=list.length?'':'Nenhum achado encontrado.';
+ $('homeProducts').innerHTML=products.filter(matches).slice(0,3).map(productCard).join('');
+}
+async function loadNews(force){
+ try{
+  const res=await fetch('https://pulso-regional.vercel.app/',{cache:force?'reload':'default'});if(!res.ok)throw new Error('Pulso indisponível');
+  const html=await res.text(),doc=new DOMParser().parseFromString(html,'text/html'),seen=new Set(),items=[];
+  doc.querySelectorAll('a[href*="/pauta/"],a[href*="/materia/"]').forEach(a=>{
+   const url=new URL(a.getAttribute('href'),'https://pulso-regional.vercel.app').href;if(seen.has(url))return;
+   const card=a.closest('article,section,div');const title=(card?.querySelector('h2,h3')?.textContent||a.textContent||'').trim().replace(/\s+/g,' ');
+   if(!title||title.length<18)return;seen.add(url);
+   const text=(card?.textContent||'').replace(/\s+/g,' ');const cityName=['João Neiva','Aracruz','Ibiraçu'].find(c=>text.includes(c))||'Regional';
+   const img=card?.querySelector('img')?.src||'';const summary=(card?.querySelector('p')?.textContent||'').trim().slice(0,240);
+   items.push({city:cityName,cat:'Publicação nossa',title,summary,url,image:img,source:'Pulso Regional'});
+  });
+  if(items.length)ourNews=items.slice(0,24);
+ }catch(e){/* mantém seed */}
+ renderAll();
+}
+async function generateRadar(){
+ $('radarNews').innerHTML='<div class="loading">Gerando radar do norte do ES...</div>';
+ const query='("João Neiva" OR Aracruz OR Ibiraçu OR Fundão OR Linhares OR "São Mateus") Espírito Santo';
+ const rss=`https://news.google.com/rss/search?q=${encodeURIComponent(query)}&hl=pt-BR&gl=BR&ceid=BR:pt-419`;
+ try{
+  const res=await fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(rss));const data=await res.json();
+  if(data.status!=='ok'||!data.items?.length)throw new Error('sem itens');
+  radarNews=data.items.slice(0,24).map(item=>{
+   const raw=item.title||'';const parts=raw.split(' - ');const source=parts.length>1?parts.pop():'Google Notícias';const title=parts.join(' - ')||raw;
+   const cityName=['João Neiva','Aracruz','Ibiraçu','Fundão','Linhares','São Mateus'].find(c=>(title+' '+(item.description||'')).includes(c))||'Norte do ES';
+   const tmp=document.createElement('div');tmp.innerHTML=item.description||'';
+   return {city:cityName,cat:'Radar para apuração',title,summary:tmp.textContent.trim().slice(0,220),url:item.link,image:item.thumbnail||item.enclosure?.link||'',source,date:item.pubDate?new Date(item.pubDate).toLocaleDateString('pt-BR'):'',};
+  });
+ }catch(e){
+  radarNews=[{city:'Norte do ES',cat:'Radar',title:'Radar temporariamente indisponível',summary:'Não foi possível buscar manchetes agora. As publicações nossas continuam no ar; tente gerar novamente em instantes.',source:'Giro de Notícias'}];
+ }
+ renderAll();
+}
+function draftData(){return {city:$('fCity').value,cat:$('fCat').value,title:$('fTitle').value.trim(),summary:$('fSummary').value.trim(),body:$('fBody').value.trim(),image:$('fImage').value.trim(),credit:$('fCredit').value.trim(),source:$('fSource').value.trim()||'Apuração Giro de Notícias',sourceUrl:$('fSourceUrl').value.trim(),date:new Date().toLocaleDateString('pt-BR')}}
+function generateDraft(){const d=draftData();if(!d.title||!d.body){alert('Preencha manchete e texto para gerar.');return}
+ $('draftBox').innerHTML=`<div class="notice ok"><b>Matéria gerada para revisão</b><br><br><b>${esc(d.title)}</b><br>${esc(d.city)} · ${esc(d.cat)}<br><br>${esc(d.summary)}<br><br>${esc(d.body).replace(/\n/g,'<br>')}<br><br>Fonte: ${esc(d.source)}${d.credit?'<br>'+esc(d.credit):''}</div>`;return d}
+function publishLocal(){const d=generateDraft();if(!d)return;const arr=JSON.parse(localStorage.getItem('giroNews')||'[]');arr.unshift({...d,url:d.sourceUrl});localStorage.setItem('giroNews',JSON.stringify(arr.slice(0,50)));renderAll();alert('Publicado no Giro neste navegador. Copie o pacote para publicar também no Pulso.');showTab('noticias')}
+async function copyPackage(){const d=generateDraft();if(!d)return;const txt=`GIRO DE NOTÍCIAS\nCidade: ${d.city}\nCategoria: ${d.cat}\nManchete: ${d.title}\nResumo: ${d.summary}\n\n${d.body}\n\nCapa: ${d.image}\nCrédito: ${d.credit}\nFonte: ${d.source}\nLink da fonte: ${d.sourceUrl}`;try{await navigator.clipboard.writeText(txt);alert('Pacote copiado!')}catch(e){prompt('Copie o pacote:',txt)}}
+async function shareGiro(){const data={title:'Giro de Notícias',text:'Notícias do norte do ES e achados no Giro',url:location.href};try{if(navigator.share)await navigator.share(data);else{await navigator.clipboard.writeText(location.href);alert('Link copiado!')}}catch(e){}}
+renderAll();loadNews(false);generateRadar();
+</script></body></html>

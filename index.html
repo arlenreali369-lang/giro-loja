@@ -251,3 +251,18 @@ async function copyPackage(){const d=generateDraft();if(!d)return;const txt=`GIR
 async function shareGiro(){const data={title:'Giro de Notícias',text:'Notícias do norte do ES e achados no Giro',url:location.href};try{if(navigator.share)await navigator.share(data);else{await navigator.clipboard.writeText(location.href);alert('Link copiado!')}}catch(e){}}
 renderAll();loadNews(false);generateRadar();if(location.hash.startsWith('#materia-')){const sl=location.hash.slice(9);setTimeout(()=>{const idx=dialogNews.findIndex(n=>(n.slug||slugify(n.title))===sl);if(idx>=0)openArticle(idx)},600)}
 </script></body></html>
+<script>
+const materiaEleazarFundao={slug:'eleazar-fundao',city:'Fundão',cat:'Política',date:'02/01/2027',title:'Fundão em outro ritmo: Eleazar entrega e a cidade responde',summary:'Réveillon histórico em Praia Grande, pacote de mais de R$ 35 milhões, rua pavimentada após mais de 30 anos e saúde em reforma: Fundão entra em 2027 em outro ritmo.',image:'capa-eleazar-fundao.jpg',source:'Giro de Notícias',url:'https://pulso-regional.vercel.app/pauta/1bb6571a-63bd-4988-ad09-a6f6353ddf1b',body:`A virada do ano em Praia Grande deu o tom do momento de Fundão. O prefeito Eleazar Lopes comemorou o que classificou como o maior público da história do balneário na festa de Réveillon, com moradores, turistas e visitantes lotando a orla para receber 2027, segundo o Portal Ibiraçu News. Festa cheia não é só festa: é comércio vendendo, pousada ocupada e cidade confiante.
+
+O resultado não caiu do céu. Em junho de 2026, Eleazar anunciou o Transforma Fundão, pacote de mais de R$ 35 milhões apresentado como o maior investimento da história do município. De lá para cá, a gestão foi tirando obra do papel: pavimentação da Rua Floresta, no Campestre II, demanda de mais de 30 anos, e o início da reforma do Pronto Atendimento, em outubro, com atendimento mantido em espaço temporário.
+
+Na cultura e no turismo, contratos federais de outubro de 2026 garantem a revitalização da Casa da Cultura Doutor Mauro Mattos Pereira, de R$ 485.680, e a construção do mirante no Pico do Goiapaba-Açu, de R$ 405.000,99 — investimento na identidade e no potencial turístico de Fundão, de Praia Grande ao interior.
+
+O lema da gestão resume o método: quem cuida das pessoas, cuida da cidade. Bairro a bairro, com recurso próprio, economia e trabalho. Nos comentários, o sentimento predominante é de reconhecimento: moradores celebram, pedem a vez da sua rua e tratam a Prefeitura como canal direto — gestão presente, que escuta e responde.
+
+Fundão, vizinha de João Neiva, Aracruz e Ibiraçu, mostra que cidade pequena também pode planejar grande: pacote de obras, saúde reformada, rua pavimentada depois de décadas e Réveillon histórico. Que 2027 mantenha o ritmo — quando a gestão entrega, a cidade responde.
+
+Fontes: Portal Ibiraçu News (01/01/2027); @eleazarflopes; DOU 19/10/2026.
+Leia também no Pulso: https://pulso-regional.vercel.app/pauta/1bb6571a-63bd-4988-ad09-a6f6353ddf1b`};
+seedNews.unshift(materiaEleazarFundao);ourNews.unshift(materiaEleazarFundao);renderAll();
+</script>
